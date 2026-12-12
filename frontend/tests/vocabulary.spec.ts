@@ -86,3 +86,16 @@ test('a registered word survives a repeated transcription, without dropping nega
   expect(match(query, phrases, [sample], { confidence: 0.45, transcript: 'Не сакам вода.' })).toBeNull()
   expect(match(query, phrases, [sample], { speech_detected: true, transcript: null })).toEqual(water)
 })
+
+test('allow a missing sound or substitution with acoustic support, but preserve meaning', () => {
+  const slower = { ...query, activeDurationMs: 2100 }
+  expect(match(slower, phrases, [sample], { transcript: water.text })).toEqual(water)
+  for (const transcript of ['Сакам ода', 'Сакан вода', 'Сака вода']) {
+    expect(match(query, phrases, [sample], { transcript })).toEqual(water)
+  }
+  for (const transcript of ['Не сакам вода', 'Сакам', 'Сакам вода и леб', 'Сакам леб']) {
+    expect(match(query, phrases, [sample], { transcript })).toBeNull()
+  }
+  const unrelated = { ...query, frames: [[0, 1]] }
+  expect(match(unrelated, phrases, [sample], { transcript: 'Сакам ода' })).toBeNull()
+})

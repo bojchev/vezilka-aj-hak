@@ -1,4 +1,4 @@
-"""Глас uses VEZILKA LiteLLM for all model inference."""
+"""Глас uses LiteLLM for transcription and local Macedonian OmniVoice for reading."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 import gateway
+from voice import synthesize, VOICE
 
 TARGET_SAMPLE_RATE = 16000
 
@@ -142,7 +143,8 @@ def health() -> dict:
         "provider": "vezilka",
         "moonshineAvailable": configured,
         "moonshineModel": gateway.STT,
-        "voice": gateway.TTS,
+        "voice": VOICE,
+        "ttsProvider": "local",
         "message": ("Клучот за VEZILKA LiteLLM е поставен." if configured
                     else "Недостига API клуч за VEZILKA LiteLLM."),
     }
@@ -242,11 +244,11 @@ class Utterance(BaseModel):
 def read_aloud(request: Utterance):
     if not any(char.isalnum() for char in request.text):
         raise HTTPException(422, "Внеси текст.")
-    require_gateway()
-    audio = gateway.speak(request.text.strip())
-    if not audio:
-        raise HTTPException(502, "Читањето преку LiteLLM е недостапно. Обиди се повторно.")
-    return Response(audio, media_type="audio/wav", headers={"X-Glas-Provider": "vezilka"})
+    try:
+        audio = synthesize(request.text.strip(), {"slow": .8, "normal": 1., "fast": 1.2}[request.speed])
+    except Exception:
+        raise HTTPException(503, "Локалниот македонски глас не е достапен.") from None
+    return Response(audio, media_type="audio/wav", headers={"X-Glas-Provider": "local"})
 
 
 class Composition(BaseModel):

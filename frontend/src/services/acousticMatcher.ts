@@ -171,9 +171,11 @@ function normalize(text: string): string {
 
 // Distances are costs, not probabilities. A full phrase match can resolve
 // close acoustic scores. Without one, require a distinct acoustic winner.
-const ACOUSTIC_LIMIT = 0.14
-const CONFIRMED_LIMIT = 0.27
-const MIN_LEAD = 0.02
+const ACOUSTIC_LIMIT = 0.145
+const SIMILAR_PRONUNCIATION_LIMIT = 0.16
+const CONFIRMED_LIMIT = 0.32
+const LEARNED_LIMIT = 0.25
+const MIN_LEAD = 0.012
 
 type Evidence = Pick<MoonshineRecognizeResponse, 'transcript' | 'speech_detected'> & {
   confidence?: number | null
@@ -181,6 +183,26 @@ type Evidence = Pick<MoonshineRecognizeResponse, 'transcript' | 'speech_detected
 
 function negated(text: string) {
   return /(^| )(не|нема|немам|нејќам|немој|без)( |$)/.test(text)
+}
+
+// A missing or substituted sound may change one word. Never discard a
+// whole word, accept an extra one, or approximate short words such as да/не.
+function closePronunciation(heard: string, saved: string) {
+  const words = heard.split(' ')
+  const reference = saved.split(' ')
+  if (words.length !== reference.length || negated(heard) !== negated(saved)) return false
+  let changed = false
+  for (let i = 0; i < words.length; i++) {
+    const a = words[i],
+      b = reference[i]
+    if (a === b) continue
+    if (changed || b.length < 4 || a.length > b.length || b.length - a.length > 1) return false
+    let j = 0
+    while (j < a.length && a[j] === b[j]) j++
+    if (a.slice(j + (a.length === b.length ? 1 : 0)) !== b.slice(j + 1)) return false
+    changed = true
+  }
+  return changed
 }
 
 export function matchAgainstPersonalizedProfile(
@@ -202,10 +224,10 @@ export function matchAgainstPersonalizedProfile(
     if (fingerprint.frames[0].length !== query.frames[0].length) continue
     const ratio = query.activeDurationMs / fingerprint.activeDurationMs
     const durationRatio = Math.max(ratio, 1 / ratio)
-    if (durationRatio > 2.6) continue
+    if (durationRatio > 3) continue
     const cost = computeDtwDistance(query.frames, fingerprint.frames)
     // A short syllable can vary by a large fraction of its duration.
-    const tolerance = Math.min(query.activeDurationMs, fingerprint.activeDurationMs) < 300 ? 1.9 : 1.25
+    const tolerance = Math.min(query.activeDurationMs, fingerprint.activeDurationMs) < 300 ? 2.1 : 1.25
     const distance = cost + Math.max(0, durationRatio - tolerance) * 0.16
     if (distance < (distances.get(phraseId) ?? Infinity)) distances.set(phraseId, distance)
     if (heard && asrTranscript && normalize(asrTranscript) === heard) aliases.add(phraseId)
@@ -229,15 +251,28 @@ export function matchAgainstPersonalizedProfile(
     const learned = ranked.filter((r) => aliases.has(r.phrase.id) && negated(heard) === negated(r.label))
     if (
       learned.length === 1 &&
-      learned[0].distance < 0.21 &&
-      learned[0].distance <= best.distance + 0.04
+      learned[0].distance < LEARNED_LIMIT &&
+      learned[0].distance <= best.distance + 0.06
     ) {
       return learned[0].phrase
     }
     if (negated(heard) !== negated(best.label)) return null
   }
 
-  if (best.distance >= ACOUSTIC_LIMIT || (next && next.distance - best.distance < MIN_LEAD)) return null
+  if (next && next.distance - best.distance < MIN_LEAD) return null
+  if (heard && best.distance < SIMILAR_PRONUNCIATION_LIMIT) {
+    const close =
+      closePronunciation(heard, best.label) ||
+      samples.some(
+        (s) =>
+          s.phraseId === best.phrase.id &&
+          hasSpeech(s.fingerprint) &&
+          s.asrTranscript &&
+          closePronunciation(heard, normalize(s.asrTranscript)),
+      )
+    if (close) return best.phrase
+  }
+  if (best.distance >= ACOUSTIC_LIMIT) return null
   if (recognition) {
     // On short sounds Moonshine can loop the same word several times. Only
     // collapse a pure repetition when the entire audio fits the saved word.

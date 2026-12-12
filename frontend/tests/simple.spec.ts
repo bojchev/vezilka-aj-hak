@@ -1,5 +1,33 @@
 import { test, expect, type Page } from '@playwright/test'
 
+test.beforeEach(async ({ page }) => {
+  if (process.env.GLAS_TEST_LITELLM === '1') return
+  await page.route('**/api/health', (route) =>
+    route.fulfill({ json: { gateway: true, moonshineAvailable: true } }),
+  )
+  await page.route('**/api/recognize', async (route) => {
+    const clip = await page.evaluate(() => document.body.dataset.clip || 'drink')
+    const words: Record<string, string> = {
+      doctor: 'Повикај лекар',
+      water: 'Сакам вода',
+      drink: 'Вода',
+      pain: 'Болка',
+      wantWater: 'Сакам вода',
+      noWater: 'Не сакам вода',
+    }
+    await route.fulfill({
+      json: { transcript: words[clip], provider: 'vezilka', speech_detected: true },
+    })
+  })
+  await page.route('**/api/tts', (route) =>
+    route.fulfill({
+      path: 'tests/fixtures/audio/drink.wav',
+      contentType: 'audio/wav',
+      headers: { 'X-Glas-Provider': 'local' },
+    }),
+  )
+})
+
 const nav = (page: Page, name: string) =>
   page
     .getByRole('navigation', { name: 'Главна навигација' })
@@ -65,9 +93,9 @@ test('original profile, training, recognition and Macedonian voice', async ({ pa
     }
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function () {
-      this.onplaying = () => {
+      this.addEventListener('playing', () => {
         document.body.dataset.played = this.src
-      }
+      }, { once: true })
       return play.call(this)
     }
   })
@@ -99,7 +127,7 @@ test('original profile, training, recognition and Macedonian voice', async ({ pa
   await expect(page.locator('textarea')).toHaveValue('Вода', { timeout: 15000 })
   await expect(page.getByRole('button', { name: 'Болка', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'Прочитај на глас' }).first().click()
-  await expect(page.locator('body')).toHaveAttribute('data-played', /drink.wav/)
+  await expect(page.locator('body')).toHaveAttribute('data-played', /drink\.wav$/, { timeout: 35000 })
   for (const clip of ['pain', 'silence', 'drink']) {
     await page.evaluate((name) => {
       document.body.dataset.clip = name
@@ -205,7 +233,7 @@ test('recognize other takes of existing phrases after upgrading a saved browser 
     ['drink', 'Вода'],
     ['water', 'Сакам вода'],
     ['wantBread', 'Сакам леб'],
-  ].map(([id, text]) => ({ id, text, audio: wav('public/audio/' + id + '.wav') }))
+  ].map(([id, text]) => ({ id, text, audio: wav('tests/fixtures/audio/' + id + '.wav') }))
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await page.evaluate((items) => {
@@ -252,6 +280,9 @@ test('recognize other takes of existing phrases after upgrading a saved browser 
     ['doctor', 'Повикај лекар'],
     ['water', 'Сакам вода'],
   ]) {
+    await page.evaluate((key) => {
+      document.body.dataset.clip = key
+    }, key)
     await page.evaluate(
       (audio) => {
         navigator.mediaDevices.getUserMedia = async () => {
@@ -275,12 +306,13 @@ test('recognize other takes of existing phrases after upgrading a saved browser 
   }
 })
 
-test('opt in to VEZILKA LiteLLM for live recognition and playback only', async ({ page }) => {
-  test.skip(process.env.GLAS_TEST_LITELLM !== '1', 'Requires a configured VEZILKA test key')
+test('recognition uses LiteLLM while common phrases play locally', async ({ page }) => {
   test.setTimeout(60000)
   const { readFileSync } = await import('node:fs')
-  const clip = 'data:audio/wav;base64,' + readFileSync('public/audio/drink.wav').toString('base64')
+  const clip =
+    'data:audio/wav;base64,' + readFileSync('tests/fixtures/audio/drink.wav').toString('base64')
   await page.addInitScript((audio) => {
+    localStorage.setItem('glas_settings_v1', JSON.stringify({ useLiteLLM: false }))
     localStorage.setItem(
       'glas_samples_v1',
       JSON.stringify([
@@ -306,18 +338,16 @@ test('opt in to VEZILKA LiteLLM for live recognition and playback only', async (
     }
     const play = HTMLMediaElement.prototype.play
     HTMLMediaElement.prototype.play = function () {
-      this.onplaying = () => {
+      this.addEventListener('playing', () => {
         document.body.dataset.played = this.src
-      }
+      }, { once: true })
       return play.call(this)
     }
   }, clip)
   await page.goto('/')
   await nav(page, 'Поставки')
   const toggle = page.getByRole('switch', { name: 'VEZILKA LiteLLM' })
-  await expect(toggle).toHaveAttribute('aria-checked', 'false')
-  await toggle.click()
-  await expect(toggle).toHaveAttribute('aria-checked', 'true')
+  await expect(toggle).toHaveCount(0)
   await nav(page, 'Комуникација')
   await page.getByRole('button', { name: 'Започни снимање говор' }).click()
   await page.waitForTimeout(1500)
@@ -325,8 +355,21 @@ test('opt in to VEZILKA LiteLLM for live recognition and playback only', async (
   await page.getByRole('button', { name: 'Прекини снимање говор' }).click()
   expect((await (await stt).json()).provider).toBe('vezilka')
   await expect(page.locator('textarea')).toHaveValue('Вода')
-  const tts = page.waitForResponse('**/api/tts')
+  let ttsCalls = 0
+  page.on('request', (r) => {
+    if (r.url().endsWith('/api/tts')) ttsCalls++
+  })
   await page.getByRole('button', { name: 'Прочитај на глас' }).first().click()
-  expect((await tts).headers()['x-glas-provider']).toBe('vezilka')
-  await expect(page.locator('body')).toHaveAttribute('data-played', /^blob:/)
+  expect(ttsCalls).toBe(0)
+  await expect(page.locator('body')).toHaveAttribute('data-played', /drink\.wav$/)
+  await page.route('**/api/recognize', (route) => route.fulfill({ status: 502 }))
+  await page.getByRole('button', { name: 'Започни снимање говор' }).click()
+  await page.waitForTimeout(1500)
+  await page.getByRole('button', { name: 'Прекини снимање говор' }).click()
+  await expect(page.getByText(/Препознавањето преку LiteLLM е недостапно/)).toBeVisible()
+  await expect(page.locator('textarea')).toHaveValue('')
+  await page.getByRole('button', { name: 'Вода', exact: true }).click()
+  await page.getByRole('button', { name: 'Прочитај на глас' }).first().click()
+  await expect(page.getByRole('button', { name: 'Пауза' })).toBeVisible()
+  expect(ttsCalls).toBe(0)
 })

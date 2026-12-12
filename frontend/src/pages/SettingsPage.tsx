@@ -6,10 +6,10 @@ import {
   Type,
   Volume2,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { estimateStorageUsageKB } from '../services/storage';
-import { speakText, type TtsPlaybackState } from '../services/tts';
+import { pendingSpeechLabel, speakText, stopSpeech, type TtsPlaybackState } from '../services/tts';
 import type { TextSizeScale } from '../types';
 
 export function SettingsPage() {
@@ -25,6 +25,8 @@ export function SettingsPage() {
 
   const [confirmReset, setConfirmReset] = useState(false);
   const [ttsState, setTtsState] = useState<TtsPlaybackState>('idle');
+  const pendingSpeech = pendingSpeechLabel(ttsState);
+  useEffect(() => () => stopSpeech(setTtsState), []);
   const storageKB = estimateStorageUsageKB();
 
   const textSizeOptions: { value: TextSizeScale; label: string; hint: string }[] = [
@@ -139,7 +141,7 @@ export function SettingsPage() {
           </div>
 
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Читањето на глас користи OmniVoice преку VEZILKA LiteLLM.
+            Глас чита на македонски со готови снимки, македонски глас на уредот или локален OmniVoice.
           </p>
 
           <label className="block space-y-2">
@@ -160,11 +162,11 @@ export function SettingsPage() {
 
           <button
             type="button"
-            onClick={handleTestVoice}
+            onClick={ttsState === 'idle' ? handleTestVoice : () => stopSpeech(setTtsState)}
             className="glas-btn-primary inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-sm font-bold"
           >
             <Volume2 className="h-4 w-4" />
-            <span>{ttsState === 'speaking' ? 'Се изговара...' : 'Тестирај глас'}</span>
+            <span aria-live="polite">{pendingSpeech ? pendingSpeech + ' · Запри' : ttsState === 'speaking' ? 'Запри' : 'Тестирај глас'}</span>
           </button>
         </section>
 
@@ -204,7 +206,7 @@ export function SettingsPage() {
             </p>
             <p role="status">{backendHealth.message}</p>
             <p>Moonshine ги препознава новите снимки од обуката и комуникацијата.
-              OmniVoice го чита текстот на глас. За двете услуги е потребен интернет.</p>
+              За препознавање е потребен интернет. Читањето на глас е локално.</p>
           </div>
         </section>
 
@@ -215,7 +217,7 @@ export function SettingsPage() {
               Локални податоци
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Профилот и снимките се зачувуваат во прелистувачот. Новите снимки и текстот за читање се испраќаат до VEZILKA LiteLLM.
+              Профилот и снимките се зачувуваат во прелистувачот. Новите снимки се испраќаат до VEZILKA LiteLLM за препознавање. Текстот за читање останува на уредот.
             </p>
             <div
               className="mt-3 rounded-2xl border p-4 text-sm"

@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import clips from './src/constants/voice.json'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -15,6 +16,7 @@ export default defineConfig({
           '/',
           '/index.html',
           ...files.map((name) => '/' + name),
+          ...Object.keys(clips).map((key) => '/audio/' + key + '.wav'),
         ]
         const version = 'glas-shell-' + Date.now()
         this.emitFile({

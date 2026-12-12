@@ -130,7 +130,11 @@ async function openProfile() {
   // Retire old presentation preferences without resetting accessibility or voice settings.
   localStorage.removeItem('glas_demo_progress_v1')
   const settings = safeRead<Record<string, unknown> | null>(KEYS.SETTINGS, null)
-  if (settings && typeof settings === 'object' && ['demoModeEnabled','useLiteLLM','preferredVoiceURI'].some(k => k in settings)) {
+  if (
+    settings &&
+    typeof settings === 'object' &&
+    ['demoModeEnabled', 'useLiteLLM', 'preferredVoiceURI'].some((k) => k in settings)
+  ) {
     delete settings.demoModeEnabled
     delete settings.useLiteLLM
     delete settings.preferredVoiceURI

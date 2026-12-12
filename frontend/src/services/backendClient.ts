@@ -19,13 +19,17 @@ export interface MoonshineRecognizeResponse {
   provider?: 'vezilka'
 }
 
-export async function recognizeWithBackendMoonshine(audioBlob: Blob): Promise<MoonshineRecognizeResponse> {
+export async function recognizeWithBackendMoonshine(
+  audioBlob: Blob,
+): Promise<MoonshineRecognizeResponse> {
   const form = new FormData()
   form.append('audio', await convertBlobToWav16k(audioBlob), 'speech.wav')
   form.append('remote', 'true')
   try {
     const response = await fetch('/api/recognize', {
-      method: 'POST', body: form, signal: AbortSignal.timeout(25000),
+      method: 'POST',
+      body: form,
+      signal: AbortSignal.timeout(25000),
     })
     if (!response.ok) throw new Error()
     const data: MoonshineRecognizeResponse = await response.json()

@@ -2,12 +2,13 @@ import { AlertTriangle, ArrowLeft, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { EMERGENCY_PHRASES, type EmergencyPhraseItem } from '../constants/phrases';
 import { useApp } from '../context/AppContext';
-import { speakText, stopSpeech, type TtsPlaybackState } from '../services/tts';
+import { pendingSpeechLabel, speakText, stopSpeech, type TtsPlaybackState } from '../services/tts';
 
 export function EmergencyPage() {
   const { settings, notify } = useApp();
   const [activePhrase, setActivePhrase] = useState<EmergencyPhraseItem | null>(null);
   const [ttsState, setTtsState] = useState<TtsPlaybackState>('idle');
+  const pendingSpeech = pendingSpeechLabel(ttsState);
 
   useEffect(() => {
     return () => {
@@ -53,7 +54,7 @@ export function EmergencyPage() {
             </h1>
             <p className="mt-1 text-base" style={{ color: 'var(--text-secondary)' }}>
               Притиснете кое било копче за веднаш да се прикаже пораката со големи букви и да се
-              прочита на глас. За читање на глас е потребен интернет.
+              прочита на глас. Пораките може да се слушнат и без интернет.
             </p>
           </div>
         </div>
@@ -129,14 +130,15 @@ export function EmergencyPage() {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               type="button"
+              disabled={!!pendingSpeech}
               onClick={() => triggerEmergencyPhrase(activePhrase)}
               className="inline-flex min-h-[64px] items-center gap-3 rounded-full bg-red-600 px-8 py-4 text-xl font-extrabold text-white shadow-lg hover:bg-red-500"
             >
               <Volume2 className="h-7 w-7" />
-              <span>Повтори на глас</span>
+              <span aria-live="polite">{pendingSpeech ?? 'Повтори на глас'}</span>
             </button>
 
-            {ttsState === 'speaking' && (
+            {ttsState !== 'idle' && (
               <button
                 type="button"
                 onClick={() => stopSpeech(setTtsState)}

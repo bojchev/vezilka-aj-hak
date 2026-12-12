@@ -27,6 +27,7 @@ import {
 } from '../services/audioRecorder';
 import { recognizeWithBackendMoonshine } from '../services/backendClient';
 import {
+  pendingSpeechLabel,
   pauseSpeech,
   resumeSpeech,
   speakText,
@@ -57,6 +58,7 @@ export function CommunicationPage() {
   const vocabulary = registeredPhrases(phrases, samples);
   const canRecord = vocabulary.length > 0 && !isProcessing && !isRequestingMic;
   const [ttsState, setTtsState] = useState<TtsPlaybackState>('idle');
+  const pendingSpeech = pendingSpeechLabel(ttsState);
   const [showLargeCard, setShowLargeCard] = useState(false);
 
   const sessionRef = useRef<ActiveRecordingSession | null>(null);
@@ -136,6 +138,7 @@ export function CommunicationPage() {
   };
 
   const editMessage = (text: string) => {
+    if (ttsState !== 'idle') stopSpeech(setTtsState);
     setResult(null);
     setMessageText(text);
   };
@@ -437,11 +440,11 @@ export function CommunicationPage() {
               <button
                 type="button"
                 onClick={handleReadAloud}
-                disabled={!messageText.trim()}
+                disabled={!messageText.trim() || !!pendingSpeech}
                 className="glas-btn-primary inline-flex min-h-[60px] flex-1 items-center justify-center gap-3 rounded-2xl px-7 py-4 text-lg font-extrabold shadow-md disabled:opacity-45"
               >
                 <Volume2 className="h-6 w-6" />
-                <span>Прочитај на глас</span>
+                <span aria-live="polite">{pendingSpeech ?? 'Прочитај на глас'}</span>
               </button>
 
               {ttsState === 'speaking' && (
@@ -521,11 +524,11 @@ export function CommunicationPage() {
           <div className="flex justify-center">
             <button
               type="button"
-              onClick={handleReadAloud}
+              onClick={pendingSpeech ? () => stopSpeech(setTtsState) : handleReadAloud}
               className="inline-flex min-h-[60px] items-center gap-3 rounded-full bg-red-600 px-8 text-lg font-extrabold text-white"
             >
               <Volume2 className="h-6 w-6" />
-              <span>Прочитај на глас</span>
+              <span aria-live="polite">{pendingSpeech ? pendingSpeech + ' · Запри' : 'Прочитај на глас'}</span>
             </button>
           </div>
         </div>
