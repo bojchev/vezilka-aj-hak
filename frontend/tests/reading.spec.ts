@@ -20,7 +20,7 @@ test('common phrases and emergency messages work with all API calls blocked', as
   expect(calls).toBe(0)
 })
 
-test('new text uses local OmniVoice and plays actual WAV audio', async ({ page }) => {
+test('new text uses LiteLLM OmniVoice and plays actual WAV audio', async ({ page }) => {
   test.setTimeout(100000)
   await page.addInitScript(() => {
     speechSynthesis.getVoices = () => []
@@ -30,7 +30,7 @@ test('new text uses local OmniVoice and plays actual WAV audio', async ({ page }
       r.fulfill({
         path: 'tests/fixtures/doctor-slow.wav',
         contentType: 'audio/wav',
-        headers: { 'X-Glas-Provider': 'local' },
+        headers: { 'X-Glas-Provider': 'vezilka' },
       }),
     )
   }
@@ -43,8 +43,8 @@ test('new text uses local OmniVoice and plays actual WAV audio', async ({ page }
   const response = page.waitForResponse('**/api/tts', { timeout: 90000 })
   await page.getByRole('button', { name: 'Прочитај на глас' }).click()
   const audio = await response
-  expect(audio.request().postDataJSON().remote).toBe(false)
-  expect(audio.headers()['x-glas-provider']).toBe('local')
+  expect(audio.request().postDataJSON().remote).toBe(true)
+  expect(audio.headers()['x-glas-provider']).toBe('vezilka')
   expect((await audio.body()).length).toBeGreaterThan(1000)
   await expect(page.getByRole('button', { name: 'Пауза' })).toBeVisible()
 })

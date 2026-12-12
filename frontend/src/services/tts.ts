@@ -73,7 +73,7 @@ function playAudio(text: string, clip: string | undefined, rate: number, callbac
   const audio = new Audio()
   const request = new AbortController()
   let url: string | undefined
-  const timeout = window.setTimeout(() => fail('Локалниот глас не одговори навреме.'), 90000)
+  const timeout = window.setTimeout(() => fail('OmniVoice не одговори навреме.'), 90000)
   function finish() {
     if (current !== playback) return
     current = undefined
@@ -83,7 +83,7 @@ function playAudio(text: string, clip: string | undefined, rate: number, callbac
     if (url) URL.revokeObjectURL(url)
     callbacks.onStateChange('idle')
   }
-  function fail(message = 'Читањето не успеа. Провери дали работи локалниот OmniVoice.') {
+  function fail(message = 'Читањето не успеа. Провери ја врската со VEZILKA LiteLLM.') {
     if (current !== playback) return
     finish()
     callbacks.onError?.(message)
@@ -109,12 +109,12 @@ function playAudio(text: string, clip: string | undefined, rate: number, callbac
       const response = await fetch('/api/tts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, remote: false }),
+        body: JSON.stringify({ text, remote: true }),
         signal: request.signal,
       })
       if (response.status === 422)
         return fail('Внеси текст на македонска кирилица со најмногу 180 знаци.')
-      if (!response.ok || response.headers.get('X-Glas-Provider') !== 'local') return fail()
+      if (!response.ok || response.headers.get('X-Glas-Provider') !== 'vezilka') return fail()
       const blob = await response.blob()
       if (current !== playback) return
       url = URL.createObjectURL(blob)

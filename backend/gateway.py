@@ -1,4 +1,4 @@
-"""VEZILKA's OpenAI-compatible LiteLLM gateway. Macedonian transcription and optional ranking."""
+"""VEZILKA's OpenAI-compatible LiteLLM gateway. Macedonian transcription, synthesis and optional ranking."""
 import json
 import os
 import threading
@@ -12,7 +12,8 @@ BASE = "https://litellm.vezilka.ai/v1"
 KEY = os.getenv("VEZILKA_API_KEY") or os.getenv("LITELLM_API_KEY")
 QWEN = os.getenv("QWEN_MODEL")
 STT = "moonshine-base"
-_locks = {model: threading.Lock() for model in (STT, QWEN)}
+TTS = "omnivoice"
+_locks = {model: threading.Lock() for model in (STT, TTS, QWEN)}
 
 
 def _call(model, path, timeout, **kwargs):
@@ -43,6 +44,21 @@ def transcribe(wav: bytes):
     return None
 
 
+def speak(text: str, speed: float = 1.0):
+    payload = {
+        "model": TTS, "voice": os.getenv("OMNIVOICE_VOICE", ""),
+        "input": text, "response_format": "wav",
+    }
+    if speed != 1.0:
+        payload["speed"] = speed
+    response = _call(TTS, "/audio/speech", 60, json=payload)
+    if response is not None:
+        data = response.content
+        if len(data) > 44 and data[:4] == b"RIFF" and data[8:12] == b"WAVE":
+            return data
+    return None
+
+
 def rank(prompt: str):
     response = _call(QWEN, "/chat/completions", 1.8, json={
         "model": QWEN, "messages": [{"role": "user", "content": prompt}],
@@ -62,6 +78,6 @@ if __name__ == "__main__":
     try:
         result = httpx.get(BASE + "/models", headers={"Authorization": f"Bearer {KEY}"}, timeout=10)
         names = {row["id"] for row in result.raise_for_status().json()["data"]}
-        print("Assigned models:", sorted(n for n in names if n == STT or n.startswith("qwen4-")))
+        print("Assigned models:", sorted(n for n in names if n in (STT, TTS) or n.startswith("qwen4-")))
     except (ValueError, KeyError, TypeError, httpx.HTTPError):
         raise SystemExit("Model list unavailable. Check the team key and network.") from None

@@ -27,26 +27,37 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.api.post('/tts', json={'text': '[laugh]'}).status_code, 422)
         self.assertEqual(self.api.post('/tts', json={'text': 'а'*181}).status_code, 422)
 
+    @patch('gateway.KEY', 'test-key')
+    @patch('gateway.httpx.post')
+    def test_omnivoice(self, post):
+        import gateway
+        import httpx
+        url = gateway.BASE + '/audio/speech'
+        wav = b'RIFF' + bytes(4) + b'WAVE' + bytes(60)
+        post.return_value = httpx.Response(200, content=wav, request=httpx.Request('POST', url))
+        with patch.dict('os.environ', OMNIVOICE_VOICE=''):
+            response = self.api.post('/api/tts', json={'text':'Вода','speed':'slow'})
+        self.assertEqual(post.call_args.args[0], url)
+        self.assertEqual(post.call_args.kwargs['json'], {
+            'model':'omnivoice', 'voice':'', 'input':'Вода', 'response_format':'wav', 'speed':.8})
+        self.assertEqual(response.content, wav)
+        self.assertEqual(response.headers['X-Glas-Provider'], 'vezilka')
+        self.assertEqual(response.headers['cache-control'], 'no-store')
+        self.assertEqual(response.headers['content-type'], 'audio/wav')
+        post.return_value = httpx.Response(200, content=b'bad', request=httpx.Request('POST', url))
+        self.assertEqual(self.api.post('/tts', json={'text':'Вода'}).status_code, 502)
+
     @patch('gateway.KEY', None)
     @patch('gateway.httpx.post')
-    def test_voice_is_local_even_for_previous_clients(self, post):
-        with patch('main.synthesize', return_value=b'RIFF') as voice:
-            for remote in [False, True]:
-                response = self.api.post('/api/tts', json={'text':'Вода','speed':'slow','remote':remote})
-                voice.assert_called_with('Вода', .8)
-                self.assertEqual(response.headers['X-Glas-Provider'], 'local')
-                self.assertEqual(response.headers['cache-control'], 'no-store')
-                self.assertEqual(response.headers['content-type'], 'audio/wav')
-            post.assert_not_called()
-
-    @patch('gateway.httpx.post')
-    def test_local_failure_does_not_send_text_to_litellm(self, post):
-        with patch('main.synthesize', side_effect=RuntimeError):
-            self.assertEqual(self.api.post('/tts', json={'text':'Вода'}).status_code, 503)
+    def test_missing_key_or_local_only(self, post):
+        self.assertEqual(self.api.post('/tts', json={'text':'Вода'}).status_code, 503)
+        self.assertEqual(self.api.post('/tts', json={'text':'Вода','remote':False}).status_code, 409)
         post.assert_not_called()
 
     def test_health_and_fallback(self):
-        self.assertEqual(self.api.get('/health').json()['voice'], 'k2-fsa/OmniVoice')
+        health = self.api.get('/health').json()
+        self.assertEqual(health['voice'], 'omnivoice')
+        self.assertEqual(health['ttsProvider'], 'vezilka')
         result = self.api.post('/api/compose', json={'words': ['вода'], 'situation': 'home'}).json()
         self.assertIn('вода', result['sentences'][0])
         self.assertEqual(result['source'], 'template')

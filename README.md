@@ -15,11 +15,9 @@ Set `VEZILKA_API_KEY` in `backend/.env` and restart FastAPI. The key stays on th
 
 The browser sends new recordings from training, profile and communication to `POST /api/recognize` as mono 16 kHz WAV. The backend checks for speech and sends usable recordings to `moonshine-base` via LiteLLM. These actions require internet. A gateway failure shows a connection error. Existing samples remain stored in the browser and opening a profile does not upload them.
 
-## Local Macedonian playback
+## Macedonian playback
 
-Common and emergency phrases use bundled WAV files. For other text, the browser tries an installed local Macedonian voice. If unavailable, `POST /api/tts` runs `k2-fsa/OmniVoice` with language `mk` on the FastAPI host and returns WAV with `X-Glas-Provider: local`. This endpoint accepts up to 180 characters of Macedonian Cyrillic text. LiteLLM is never used for playback.
-
-The first OmniVoice request on a fresh installation needs internet to download model files. Once cached, the model can run offline. The first synthesis after starting FastAPI may take longer while the model loads. Replaying a saved example plays the original recording directly.
+Common and emergency phrases use bundled WAV files. Other messages use an installed Macedonian voice when available. Otherwise the browser sends the text to FastAPI at `/api/tts`. FastAPI forwards up to 180 characters to VEZILKA LiteLLM at `/v1/audio/speech` using `omnivoice` and returns WAV with `X-Glas-Provider: vezilka`. This requires internet and the same backend key as recognition. Leave `OMNIVOICE_VOICE` empty for the default voice. Replaying saved examples stays local.
 
 ## Run locally
 
@@ -44,3 +42,17 @@ python3 -m venv .venv  # only on a new checkout
 ```
 
 Run `npm test` in `frontend` with Chrome installed after building. The tests use isolated profiles, simulated microphones and mocked network responses. Run `GLAS_TEST_LITELLM=1 npm test` for live tests with synthetic speech and the configured backend. Run `.venv/bin/python -m unittest` in `backend` for API tests.
+
+## Deploy on FINKI RepoRun
+
+The Dockerfile builds the React interface and copies it into the FastAPI image.
+RepoRun serves the interface and API on one HTTPS origin. Use the repository root.
+
+1. Sign in to [RepoRun](https://reporun.finki.net.mk) and open your team stack in `ajhak`.
+2. Add the stack's public deploy key under GitHub Settings → Deploy keys with write access disabled.
+3. Set the repository to `git@github.com:bojchev/vezilka-aj-hak.git`, branch `main`. Leave repo path empty and run **Test access**.
+4. In **Environment**, set `VEZILKA_API_KEY` to the team's LiteLLM key. Optionally set `QWEN_MODEL` to the assigned instance for ranking. Keep secrets out of Git.
+5. Run **Validate**, then **Deploy**. Check runtime logs and open `/api/health` on the primary URL. Expect `status` to be `ok` and `gateway` to be true. This checks key presence only.
+6. Open the primary URL as a signed-in team member, allow microphone access, record a test phrase and try reading a new message. Browser storage is separate for each origin, so create demo samples on the deployed site.
+
+The endpoint is team-only. After two days of inactivity, open the primary URL to wake the stack and retry if it returns 503.

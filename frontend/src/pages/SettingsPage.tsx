@@ -141,7 +141,7 @@ export function SettingsPage() {
           </div>
 
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Глас чита на македонски со готови снимки, македонски глас на уредот или локален OmniVoice.
+            Глас чита на македонски со готови снимки, македонски глас на уредот или OmniVoice преку VEZILKA LiteLLM.
           </p>
 
           <label className="block space-y-2">
@@ -206,7 +206,7 @@ export function SettingsPage() {
             </p>
             <p role="status">{backendHealth.message}</p>
             <p>Moonshine ги препознава новите снимки од обуката и комуникацијата.
-              За препознавање е потребен интернет. Читањето на глас е локално.</p>
+              За препознавање и за OmniVoice е потребен интернет.</p>
           </div>
         </section>
 
@@ -217,7 +217,7 @@ export function SettingsPage() {
               Локални податоци
             </h2>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              Профилот и снимките се зачувуваат во прелистувачот. Новите снимки се испраќаат до VEZILKA LiteLLM за препознавање. Текстот за читање останува на уредот.
+              Профилот и снимките се зачувуваат во прелистувачот. Новите снимки се испраќаат до VEZILKA LiteLLM за препознавање. Кога нема готова снимка и гласот на уредот е недостапен, текстот се испраќа до VEZILKA LiteLLM за читање.
             </p>
             <div
               className="mt-3 rounded-2xl border p-4 text-sm"

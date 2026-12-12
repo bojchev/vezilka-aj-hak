@@ -1,4 +1,4 @@
-"""Глас uses LiteLLM for transcription and local Macedonian OmniVoice for reading."""
+"""Глас uses LiteLLM for transcription and OmniVoice for reading."""
 
 from __future__ import annotations
 
@@ -13,7 +13,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 import gateway
-from voice import synthesize, VOICE
 
 TARGET_SAMPLE_RATE = 16000
 
@@ -143,8 +142,8 @@ def health() -> dict:
         "provider": "vezilka",
         "moonshineAvailable": configured,
         "moonshineModel": gateway.STT,
-        "voice": VOICE,
-        "ttsProvider": "local",
+        "voice": gateway.TTS,
+        "ttsProvider": "vezilka",
         "message": ("Клучот за VEZILKA LiteLLM е поставен." if configured
                     else "Недостига API клуч за VEZILKA LiteLLM."),
     }
@@ -236,6 +235,7 @@ def recognize_speech(audio: UploadFile = File(...), transcribe: bool = Form(True
 
 class Utterance(BaseModel):
     text: str = Field(min_length=1, max_length=180, pattern=r"^[А-Яа-яЃѓЅѕЈјЉљЊњЌќЏџѐЀѝЍ0-9 .,!?„“'–—:()/-]+$")
+    remote: bool = True
     speed: Literal["slow", "normal", "fast"] = "normal"
 
 
@@ -244,11 +244,14 @@ class Utterance(BaseModel):
 def read_aloud(request: Utterance):
     if not any(char.isalnum() for char in request.text):
         raise HTTPException(422, "Внеси текст.")
-    try:
-        audio = synthesize(request.text.strip(), {"slow": .8, "normal": 1., "fast": 1.2}[request.speed])
-    except Exception:
-        raise HTTPException(503, "Локалниот македонски глас не е достапен.") from None
-    return Response(audio, media_type="audio/wav", headers={"X-Glas-Provider": "local"})
+    if not request.remote:
+        raise HTTPException(409, "За OmniVoice е потребна дозвола за испраќање текст.")
+    require_gateway()
+    speed = {"slow": .8, "normal": 1., "fast": 1.2}[request.speed]
+    audio = gateway.speak(request.text.strip(), speed)
+    if audio is None:
+        raise HTTPException(502, "OmniVoice преку LiteLLM е недостапен. Обиди се повторно.")
+    return Response(audio, media_type="audio/wav", headers={"X-Glas-Provider": "vezilka"})
 
 
 class Composition(BaseModel):
