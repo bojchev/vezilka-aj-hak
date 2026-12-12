@@ -45,10 +45,18 @@ def transcribe(wav: bytes):
 
 
 def speak(text: str, speed: float = 1.0):
+    # VEZILKA can infer the wrong language from Cyrillic even with language=mk.
+    # Keep OmniVoice's language marker confined to the synthesis request.
+    sentence = text.strip()
+    if not sentence.endswith((".", "!", "?")):
+        sentence += "."
     payload = {
         "model": TTS, "voice": os.getenv("OMNIVOICE_VOICE", ""),
-        "input": text, "response_format": "wav",
+        "language": "mk", "input": f"<|lang_start|>mk<|lang_end|>{sentence}",
+        "response_format": "wav",
     }
+    if not payload["voice"]:
+        payload["instructions"] = "male, middle-aged"
     if speed != 1.0:
         payload["speed"] = speed
     response = _call(TTS, "/audio/speech", 60, json=payload)

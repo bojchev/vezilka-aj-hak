@@ -39,7 +39,14 @@ class ApiTests(unittest.TestCase):
             response = self.api.post('/api/tts', json={'text':'Вода','speed':'slow'})
         self.assertEqual(post.call_args.args[0], url)
         self.assertEqual(post.call_args.kwargs['json'], {
-            'model':'omnivoice', 'voice':'', 'input':'Вода', 'response_format':'wav', 'speed':.8})
+            'model':'omnivoice', 'voice':'', 'language':'mk',
+            'instructions':'male, middle-aged',
+            'input':'<|lang_start|>mk<|lang_end|>Вода.', 'response_format':'wav', 'speed':.8})
+        with patch.dict('os.environ', OMNIVOICE_VOICE='configured'):
+            gateway.speak('Добро утро, како си денес?')
+        self.assertNotIn('instructions', post.call_args.kwargs['json'])
+        self.assertEqual(post.call_args.kwargs['json']['input'],
+                         '<|lang_start|>mk<|lang_end|>Добро утро, како си денес?')
         self.assertEqual(response.content, wav)
         self.assertEqual(response.headers['X-Glas-Provider'], 'vezilka')
         self.assertEqual(response.headers['cache-control'], 'no-store')
