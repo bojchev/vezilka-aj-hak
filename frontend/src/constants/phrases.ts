@@ -81,7 +81,7 @@ export const EMERGENCY_PHRASES: EmergencyPhraseItem[] = [
   },
   {
     id: 'emg-treba-pomosh',
-    text: 'ТРЕБА МИ ПОМОШ',
+    text: 'МИ ТРЕБА ПОМОШ',
     description: 'Потребна асистенција при движење или комуникација',
     priority: 'urgent',
   },

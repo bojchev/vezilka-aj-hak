@@ -247,6 +247,13 @@ export function CommunicationPage() {
               </span>
             </div>
 
+            <h3
+              className="rounded-2xl px-4 py-3 text-base font-bold leading-snug"
+              style={{ backgroundColor: 'var(--bg-accent-soft)', color: 'var(--text-primary)' }}
+            >
+              Глас препознава само зборови и фрази за кои имаш снимки во профилот.
+            </h3>
+
             {/* Central Big Microphone Button */}
             <div className="flex flex-col items-center justify-center py-4">
               <div className="relative flex items-center justify-center">
