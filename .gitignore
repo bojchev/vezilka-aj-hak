@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+dist/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.stack-data/
+test-results/
+.DS_Store
+.backups/

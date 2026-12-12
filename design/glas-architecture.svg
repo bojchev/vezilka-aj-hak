@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 990" width="1760" height="990" role="img" aria-labelledby="title1 desc1"><title id="title1">How Глас turns sounds into words</title><desc id="desc1">The browser compares sounds directly with saved recordings and joins the matching labels in the order heard.</desc><defs><marker id="a696c76" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 5 L0 10" fill="#696c76"/></marker><marker id="aba2b34" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 5 L0 10" fill="#ba2b34"/></marker><marker id="a096858" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 5 L0 10" fill="#096858"/></marker><marker id="a6444aa" markerWidth="11" markerHeight="11" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 5 L0 10" fill="#6444aa"/></marker></defs>
+<rect x="0" y="0" width="1760" height="990" rx="0" fill="#fbfaf7" stroke="none" stroke-width="1.5"/>
+<g transform="translate(56 38)"><path fill="#ba2b34" d="M27 2C12 2 1 12 1 26c0 7 3 13 8 17l-2 8q0 2 3 1l11-4q3 1 6 1c15 0 26-10 26-23S42 2 27 2Z"/><path stroke="white" stroke-width="3.7" stroke-linecap="round" d="M13 23v6m7-12v18m7-23v28m7-22v16m7-11v6"/></g><text data-max="118" x="123" y="79" font-size="43" font-weight="800" fill="#21202a" letter-spacing="-1.6" font-family="Manrope, Arial, sans-serif">Глас</text>
+<path d="M249 42V90" fill="none" stroke="#dcd9d7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text data-max="1190" x="277" y="80" font-size="47" font-weight="800" fill="#21202a" letter-spacing="-1.6" font-family="Manrope, Arial, sans-serif">How Глас turns sounds into words</text>
+<text data-max="185" x="1522" y="72" font-size="16" font-weight="800" fill="#525565" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">GLAS   /   01   OF   02</text>
+<text data-max="1645" x="58" y="133" font-size="24" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">The browser compares sounds directly with saved recordings and joins the matching labels in the order heard.</text>
+<path d="M58 161H1702" fill="none" stroke="#dcd9d7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<text x="58" y="207" font-size="21" font-weight="800" fill="#ba2b34" letter-spacing="0" font-family="Manrope, Arial, sans-serif">01</text>
+<text data-max="820" x="102" y="207" font-size="25" font-weight="800" fill="#21202a" letter-spacing="-0.45" font-family="Manrope, Arial, sans-serif">Record each word separately</text>
+<rect x="58" y="228" width="352" height="164" rx="18" fill="#ffffff" stroke="#dcd9d7" stroke-width="1.5"/>
+<text data-max="306" x="81" y="262" font-size="16" font-weight="800" fill="#525565" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">MICROPHONE</text>
+<text data-max="306" x="81" y="301" font-size="28" font-weight="800" fill="#21202a" letter-spacing="-0.75" font-family="Manrope, Arial, sans-serif">Record „Вода“</text>
+<text data-max="308" x="81" y="337" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Say it in your usual voice.</text>
+<text data-max="308" x="81" y="366" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Repeat for „Сакам“. </text>
+<rect x="462" y="228" width="400" height="164" rx="18" fill="#fff0ef" stroke="#edc5c3" stroke-width="1.5"/>
+<text data-max="354" x="485" y="262" font-size="16" font-weight="800" fill="#ba2b34" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">BROWSER   /   SIGNAL PROCESSING</text>
+<text data-max="354" x="485" y="301" font-size="28" font-weight="800" fill="#21202a" letter-spacing="-0.75" font-family="Manrope, Arial, sans-serif">Measure the sound</text>
+<text data-max="356" x="485" y="337" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Track energy in 24 frequency</text>
+<text data-max="356" x="485" y="366" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">bands over time.</text>
+<rect x="914" y="228" width="390" height="164" rx="18" fill="#e8f5f0" stroke="#bedfd3" stroke-width="1.5"/>
+<text data-max="344" x="937" y="262" font-size="16" font-weight="800" fill="#096858" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">BROWSER   /   INDEXEDDB</text>
+<text data-max="344" x="937" y="301" font-size="28" font-weight="800" fill="#21202a" letter-spacing="-0.75" font-family="Manrope, Arial, sans-serif">Personal vocabulary</text>
+<text data-max="346" x="937" y="337" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Save the recording, its sound</text>
+<text data-max="346" x="937" y="366" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">pattern and the chosen label.</text>
+<path d="M410 308H451" fill="none" stroke="#696c76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a696c76)"/>
+<path d="M862 308H903" fill="none" stroke="#696c76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a696c76)"/>
+<path d="M1109 393V456" fill="none" stroke="#096858" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a096858)"/>
+<text data-max="184" x="1126" y="433" font-size="18" font-weight="700" fill="#096858" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Saved examples</text>
+<text data-max="345" x="1356" y="257" font-size="16" font-weight="800" fill="#096858" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">PROFILE   /   ПРОФИЛ</text>
+<text data-max="346" x="1356" y="299" font-size="27" font-weight="800" fill="#21202a" letter-spacing="-0.7" font-family="Manrope, Arial, sans-serif">Manage recordings</text>
+<text data-max="346" x="1356" y="332" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Add a word, replay a clip</text>
+<text data-max="346" x="1356" y="359" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">or open settings.</text>
+<text x="58" y="442" font-size="21" font-weight="800" fill="#ba2b34" letter-spacing="0" font-family="Manrope, Arial, sans-serif">02</text>
+<text data-max="820" x="102" y="442" font-size="25" font-weight="800" fill="#21202a" letter-spacing="-0.45" font-family="Manrope, Arial, sans-serif">Say the entire sentence once</text>
+<rect x="58" y="466" width="352" height="203" rx="18" fill="#ffffff" stroke="#dcd9d7" stroke-width="1.5"/>
+<text data-max="306" x="81" y="500" font-size="16" font-weight="800" fill="#525565" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">BROWSER   /   ЗБОРУВАЈ</text>
+<text data-max="306" x="81" y="539" font-size="28" font-weight="800" fill="#21202a" letter-spacing="-0.75" font-family="Manrope, Arial, sans-serif">Capture speech</text>
+<text data-max="308" x="81" y="575" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Capture several sounds in</text>
+<text data-max="308" x="81" y="604" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">one 16 kHz recording.</text>
+<text data-max="308" x="81" y="645" font-size="23" font-weight="750" fill="#21202a" letter-spacing="0" font-family="Manrope, Arial, sans-serif">One microphone tap</text>
+<rect x="462" y="466" width="400" height="203" rx="18" fill="#fff0ef" stroke="#edc5c3" stroke-width="1.5"/>
+<text data-max="354" x="485" y="500" font-size="16" font-weight="800" fill="#ba2b34" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">BROWSER   /   WEB WORKER</text>
+<text data-max="354" x="485" y="539" font-size="28" font-weight="800" fill="#21202a" letter-spacing="-0.75" font-family="Manrope, Arial, sans-serif">Search the recording</text>
+<text data-max="356" x="485" y="575" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Compare each saved pattern</text>
+<text data-max="356" x="485" y="604" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">at different positions and speeds.</text>
+<text data-max="356" x="485" y="645" font-size="23" font-weight="750" fill="#ba2b34" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Dynamic time warping</text>
+<rect x="914" y="466" width="390" height="203" rx="18" fill="#e8f5f0" stroke="#bedfd3" stroke-width="1.5"/>
+<text data-max="344" x="937" y="500" font-size="16" font-weight="800" fill="#096858" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">BROWSER   /   MATCHING</text>
+<text data-max="344" x="937" y="539" font-size="28" font-weight="800" fill="#21202a" letter-spacing="-0.75" font-family="Manrope, Arial, sans-serif">Join matched labels</text>
+<text data-max="346" x="937" y="575" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Keep the order and any repeats.</text>
+<text data-max="346" x="937" y="604" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Mark unmatched speech with …</text>
+<text data-max="346" x="937" y="645" font-size="23" font-weight="750" fill="#096858" letter-spacing="0" font-family="Manrope, Arial, sans-serif">„Сакам“  +  „Вода“</text>
+<rect x="1356" y="466" width="346" height="203" rx="18" fill="#ffffff" stroke="#dcd9d7" stroke-width="1.5"/>
+<text data-max="300" x="1379" y="500" font-size="16" font-weight="800" fill="#525565" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">SPEAKER   /   REVIEW</text>
+<text data-max="300" x="1379" y="539" font-size="28" font-weight="800" fill="#21202a" letter-spacing="-0.75" font-family="Manrope, Arial, sans-serif">Check the draft</text>
+<text data-max="302" x="1379" y="575" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Edit if needed.</text>
+<text data-max="302" x="1379" y="604" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Tap Прочитај на глас.</text>
+<text data-max="302" x="1379" y="645" font-size="23" font-weight="750" fill="#21202a" letter-spacing="0" font-family="Manrope, Arial, sans-serif">„Сакам вода.“</text>
+<path d="M410 565H451" fill="none" stroke="#696c76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a696c76)"/>
+<path d="M862 565H903" fill="none" stroke="#696c76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a696c76)"/>
+<path d="M1304 565H1345" fill="none" stroke="#696c76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a696c76)"/>
+<text x="58" y="725" font-size="21" font-weight="800" fill="#ba2b34" letter-spacing="0" font-family="Manrope, Arial, sans-serif">03</text>
+<text data-max="820" x="102" y="725" font-size="25" font-weight="800" fill="#21202a" letter-spacing="-0.45" font-family="Manrope, Arial, sans-serif">Play the confirmed message</text>
+<path d="M1530 670V746" fill="none" stroke="#696c76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a696c76)"/>
+<rect x="1356" y="756" width="346" height="177" rx="18" fill="#ffffff" stroke="#dcd9d7" stroke-width="1.5"/>
+<text data-max="300" x="1379" y="790" font-size="16" font-weight="800" fill="#525565" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">BROWSER   /   LOOKUP</text>
+<text data-max="300" x="1379" y="829" font-size="28" font-weight="800" fill="#21202a" letter-spacing="-0.75" font-family="Manrope, Arial, sans-serif">Bundled phrase?</text>
+<text data-max="302" x="1379" y="865" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Compare the final text</text>
+<text data-max="302" x="1379" y="894" font-size="21" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">with 35 saved phrases.</text>
+<rect x="570" y="756" width="632" height="76" rx="15" fill="white" stroke="#dcd9d7" stroke-width="1.5"/>
+<text data-max="571" x="594" y="788" font-size="25" font-weight="800" fill="#21202a" letter-spacing="-0.45" font-family="Manrope, Arial, sans-serif">Play the bundled WAV</text>
+<text data-max="571" x="594" y="816" font-size="20" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">This example plays immediately, even offline.</text>
+<rect x="570" y="857" width="632" height="76" rx="15" fill="#fff0ef" stroke="#edc5c3" stroke-width="1.5"/>
+<text data-max="570" x="594" y="889" font-size="25" font-weight="800" fill="#ba2b34" letter-spacing="-0.45" font-family="Manrope, Arial, sans-serif">OmniVoice   ·   POST /api/tts</text>
+<text data-max="570" x="594" y="917" font-size="20" font-weight="500" fill="#525565" letter-spacing="0" font-family="Manrope, Arial, sans-serif">Synthesize new text in Macedonian (mk).</text>
+<path d="M1355 795H1212" fill="none" stroke="#696c76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a696c76)"/>
+<path d="M1355 895H1212" fill="none" stroke="#696c76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a696c76)"/>
+<text x="1258" y="783" font-size="16" font-weight="800" fill="#525565" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">YES</text>
+<text x="1264" y="883" font-size="16" font-weight="800" fill="#525565" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">NO</text>
+<path d="M569 795H500Q484 795 484 811V879Q484 895 500 895H569" fill="none" stroke="#696c76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M484 845H422" fill="none" stroke="#696c76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a696c76)"/>
+<rect x="58" y="756" width="352" height="177" rx="18" fill="#21202a" stroke="#21202a" stroke-width="1.5"/>
+<text x="82" y="792" font-size="16" font-weight="800" fill="#e0dee8" letter-spacing="1.6" font-family="Manrope, Arial, sans-serif">SPEAKER OUTPUT</text>
+<text data-max="312" x="82" y="836" font-size="28" font-weight="800" fill="white" letter-spacing="-0.55" font-family="Manrope, Arial, sans-serif">Macedonian audio</text>
+<path d="M85 878v8" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M93 876.3329108864519v11.334178227096187" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M101 870.1269027295252v23.74619454094959" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M109 868.5277129197761v26.944574160447747" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M117 869.0627719796987v25.874456040602617" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M125 861.4075273065246v41.18494538695083" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M133 862.7011489454081v38.5977021091837" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M141 872.6262689286358v18.747462142728413" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M149 876.2681594314034v11.46368113719321" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M157 877.8774021771472v8.24519564570551" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M165 876.8276430331985v10.344713933603083" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M173 874.849323555325v14.301352889350065" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M181 870.282552599448v23.434894801104058" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M189 860.0819286187083v43.83614276258353" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M197 861.7965190391901v40.406961921619875" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M205 870.1586985345468v23.682602930906242" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M213 870.3526876049473v23.294624790105452" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M221 873.3511942712988v17.297611457402418" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M229 877.6223492566205v8.75530148675903" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M237 877.7202409958733v8.55951800825342" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M245 874.1756286707667v15.648742658466489" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M253 866.7191419025319v30.561716194936313" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M261 867.2545862333632v29.490827533273766" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M269 868.3873232267842v27.225353546431506" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M277 862.1170346550322v39.765930689935715" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M285 865.9832866972372v32.033426605525676" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M293 874.7221204364025v14.55575912719497" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M301 877.3645770269213v9.270845946157303" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M309 877.8291581510553v8.341683697889557" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M317 874.9076203280903v14.184759343819547" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M325 873.3049472362526v17.390105527494924" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M333 867.9367276451139v28.126544709772105" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M341 858.4880489781307v47.023902043738616" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M349 863.1904844525968v37.61903109480626" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M357 871.5521989499015v20.89560210019706" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M365 872.5005458835261v18.998908232947826" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M373 875.9455927915994v12.108814416801092" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M381 877.9974683409513v8.005063318097509" fill="none" stroke="#ffd4cd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
